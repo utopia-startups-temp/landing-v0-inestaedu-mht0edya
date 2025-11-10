@@ -1,0 +1,238 @@
+<Thinking>
+The user wants me to create a modern, professional landing page for "InestaEdu". However, I notice some issues with the specifications:
+
+1. The brand colors are listed as "Primary: 1, Secondary: 1, Accent: 1" - these aren't actual color values, just the number "1". I'll need to choose appropriate professional colors for an educational platform.
+
+2. The content section contains JavaScript code that seems to be for setting up project links, but doesn't provide the actual content for the landing page sections.
+
+Since this is for "InestaEdu" (which sounds like an educational platform), I'll create a professional landing page with:
+- Appropriate educational/professional color scheme
+- Modern design using Tailwind CSS
+- Sections like hero, features, about, testimonials, CTA
+- The JavaScript code they provided for project links
+- Mobile-responsive design
+- Accessibility features
+
+I'll use a professional color scheme suitable for education:
+- Primary: A professional blue (like #2563eb)
+- Secondary: A complementary gray (like #64748b) 
+- Accent: A vibrant color for CTAs (like #059669)
+
+The page will include:
+- Header with navigation
+- Hero section with CTA
+- Features section
+- About section
+- Testimonials
+- Footer
+- The provided JavaScript for project links
+</Thinking>
+
+I'll create a modern, professional landing page for InestaEdu. Since the brand colors weren't specified with actual color values, I'll use a professional educational color scheme that works well for an educational platform.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InestaEdu - Transform Your Learning Experience</title>
+    <meta name="description" content="InestaEdu provides innovative educational solutions to help students and professionals achieve their learning goals through cutting-edge technology and personalized instruction.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a'
+                        },
+                        secondary: {
+                            100: '#f1f5f9',
+                            500: '#64748b',
+                            600: '#475569',
+                            900: '#0f172a'
+                        },
+                        accent: {
+                            500: '#059669',
+                            600: '#047857',
+                            700: '#065f46'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-white text-secondary-900 antialiased">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-secondary-100 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary-600">InestaEdu</h1>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200">Home</a>
+                        <a href="#features" class="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200">Features</a>
+                        <a href="#about" class="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200">About</a>
+                        <a href="#testimonials" class="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200">Testimonials</a>
+                        <a href="#contact" class="text-secondary-600 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200">Contact</a>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#" data-project-link class="bg-accent-500 hover:bg-accent-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors duration-200">
+                        Get Started
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button type="button" class="text-secondary-600 hover:text-primary-600 focus:outline-none focus:text-primary-600" id="mobile-menu-button">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="md:hidden hidden" id="mobile-menu">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-secondary-100">
+                    <a href="#home" class="text-secondary-600 hover:text-primary-600 block px-3 py-2 text-base font-medium">Home</a>
+                    <a href="#features" class="text-secondary-600 hover:text-primary-600 block px-3 py-2 text-base font-medium">Features</a>
+                    <a href="#about" class="text-secondary-600 hover:text-primary-600 block px-3 py-2 text-base font-medium">About</a>
+                    <a href="#testimonials" class="text-secondary-600 hover:text-primary-600 block px-3 py-2 text-base font-medium">Testimonials</a>
+                    <a href="#contact" class="text-secondary-600 hover:text-primary-600 block px-3 py-2 text-base font-medium">Contact</a>
+                    <a href="#" data-project-link class="bg-accent-500 hover:bg-accent-600 text-white block px-3 py-2 text-base font-medium rounded-lg mt-4">Get Started</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-16 gradient-bg text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+            <div class="text-center animate-fade-in">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    Transform Your
+                    <span class="text-accent-500">Learning Experience</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-primary-100 max-w-3xl mx-auto leading-relaxed">
+                    Discover innovative educational solutions designed to help students and professionals achieve their learning goals through cutting-edge technology and personalized instruction.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#" data-project-link class="bg-accent-500 hover:bg-accent-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200 hover:scale-105 shadow-lg">
+                        Start Learning Today
+                    </a>
+                    <a href="#features" class="border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-200">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Separator -->
+        <div class="relative">
+            <svg class="w-full h-16 text-white" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" fill="currentColor"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" opacity=".5" fill="currentColor"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-secondary-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 animate-slide-up">
+                <h2 class="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+                    Why Choose InestaEdu?
+                </h2>
+                <p class="text-xl text-secondary-600 max-w-2xl mx-auto">
+                    Our platform combines innovative technology with proven educational methodologies to deliver exceptional learning experiences.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift animate-slide-up">
+                    <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-secondary-900 mb-4">Personalized Learning</h3>
+                    <p class="text-secondary-600">Adaptive learning paths that adjust to your pace and learning style, ensuring optimal knowledge retention and skill development.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift animate-slide-
